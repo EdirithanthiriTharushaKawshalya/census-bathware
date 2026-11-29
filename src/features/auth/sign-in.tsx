@@ -35,7 +35,7 @@ export default async function SignIn({
           </Link>
           <span className="eyebrow">Welcome back</span>
           <h2>Make yourself at home.</h2>
-          <p>Sign in with your provisioned Census account.</p>
+          <p>Sign in with your approved Census account.</p>
           {!supabaseConfig() && (
             <div className="notice">
               <strong>Connection pending</strong>
@@ -47,8 +47,8 @@ export default async function SignIn({
           )}
           {notice === "approval" && (
             <p role="status" className="notice">
-              Sign in with an active, approved account. Contact the office if
-              your account needs provisioning or approval.
+              A Census administrator will contact you about your registration.
+              You can sign in once your account is approved.
             </p>
           )}
           <ActionForm action={signIn} submit="Sign in">
@@ -74,8 +74,10 @@ export default async function SignIn({
             </label>
           </ActionForm>
           <p className="muted">
-            Need access or a password reset? Contact your Census office
-            administrator. Each person uses their own account.
+            <Link href="/register" className="text-link">
+              Create a trade account
+            </Link>
+            . For password resets, contact your Census office administrator.
           </p>
           <p className="fine-print">
             PIN access is awaiting business approval.

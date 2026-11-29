@@ -11,6 +11,9 @@ export function Icon({ name, size = 22 }: { name: string; size?: number }) {
     collections: "M3 6h18v14H3zM3 6l14-4v4M16 11h5v5h-5z",
     reporting: "M4 20h17M7 16v-5M12 16V5M17 16V8",
     more: "M5 12h.01M12 12h.01M19 12h.01",
+    accounts:
+      "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m7 0 2 2 4-4",
+    credit: "M3 5h18v14H3ZM3 10h18M7 15h4",
     arrow: "M5 12h14m-5-5 5 5-5 5",
     close: "m6 6 12 12M6 18 18 6",
     shield: "m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Zm-4 9 3 3 5-6",

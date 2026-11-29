@@ -48,3 +48,19 @@ Full Windows commands and local database options are in [README](../README.md).
 ## Subsequent security/performance upgrade
 
 See [security-performance.md](security-performance.md) for the additive fourth migration, server-only Storage key, compressed image/CDN pipeline, login quotas, correction validation and paginated catalogue. The initial handoff above describes the original three-migration delivery; existing projects must apply the new upgrade before using updated sign-in/catalogue/upload flows.
+
+## 29 November 2026: registration, credit and financial summary upgrade
+
+Implemented customer signup with email confirmation and admin review on web/mobile, blue/black/white styling, approved customer trade-credit limits and repayment days, invoice terms/due dates, offline settlement instructions, and separate invoice-term/receipt/outstanding summaries. Financial mutations explicitly refresh affected web pages. Mobile reports reload even when the same dates are reapplied and include a refresh action; app resume reloads screen data.
+
+Verification completed:
+
+- 19 unit tests passed, including registration validation and role capabilities.
+- All five migrations and the authorization/registration/credit assertions passed in isolated local PostgreSQL. Tests cover pending access, metadata escalation, confirmed-email approval, credit limits, cheque clearance, partial repayment, reversals, void invoices and overdue totals.
+- 8 website browser tests passed, including unconfigured signup failure and responsive registration.
+- 10 mobile browser tests passed with mocked Supabase responses, including signup payload, approval, credit controls and unchanged-date report refresh.
+- ESLint, website/mobile TypeScript checks and Prettier passed.
+- Next.js production build and mobile production build passed. Mobile bundle check found no privileged configuration in 13 text assets. The final mobile build used the existing local project configuration, replacing test-only mocked configuration, and Capacitor sync completed for Android and iOS.
+- Registration and mobile financial report screenshots were visually reviewed.
+
+The new migration has **not** been applied to the hosted database. Hosted email/signup settings, production deployment, installed-app updates, and connected multi-user/device acceptance remain required. No APK/IPA was built or distributed in this upgrade. Follow [the rollout guide](registration-credit-rollout.md). Credit is treated as trade credit/pay later, settled offline; card processing is not implemented.

@@ -17,6 +17,8 @@ export function dates(filters: DateFilters) {
     : { from: defaultFrom, to: defaultTo };
 }
 export type SalesReport = {
+  cash_sales_minor: string;
+  credit_sales_minor: string;
   ordered_minor: string;
   invoiced_minor: string;
   fulfilled_minor: string;

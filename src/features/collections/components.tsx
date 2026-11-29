@@ -6,6 +6,7 @@ import { money } from "@/features/billing/money";
 import { DateFilter } from "@/features/reporting/components";
 import type { DateFilters } from "@/features/reporting/queries";
 import { PageTitle, Empty } from "@/components/ui/shared";
+import { FinancialSummary } from "@/features/billing/financial-summary";
 export async function CollectionsView({ filters }: { filters: DateFilters }) {
   const [report, records] = await Promise.all([
     collectionsReport(filters),
@@ -21,6 +22,7 @@ export async function CollectionsView({ filters }: { filters: DateFilters }) {
         to eligible collections by payment date.
       </PageTitle>
       <DateFilter filters={filters} />
+      <FinancialSummary data={report} />
       <div className="metric-grid">
         <div className="panel metric">
           <span className="eyebrow">Total outstanding</span>

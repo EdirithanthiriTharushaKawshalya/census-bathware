@@ -175,6 +175,23 @@ export function Invoices({
                 </p>
                 <h2>{invoice.customers.shop_name}</h2>
                 <p>{new Date(invoice.issued_at).toLocaleDateString()}</p>
+                <p>
+                  Terms:{" "}
+                  {invoice.terms === "credit"
+                    ? "Trade credit / pay later"
+                    : "Cash / due on receipt"}
+                  .{" "}
+                  {invoice.due_on
+                    ? `Due ${invoice.due_on}.`
+                    : invoice.terms === "credit"
+                      ? "Contact accounts to confirm your due date."
+                      : ""}
+                </p>
+                <p>
+                  Pay the Census office by cash, bank transfer, or cheque and
+                  quote {invoice.reference}. Accounts will reconcile your
+                  payment; cheques reduce the balance after clearance.
+                </p>
                 <ul>
                   {invoice.invoice_lines.map((line) => (
                     <li key={line.id}>

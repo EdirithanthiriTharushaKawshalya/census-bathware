@@ -13,6 +13,12 @@ const links: { href: string; label: string; cap?: Capability }[] = [
   { href: "/workspace/deliveries", label: "Deliveries", cap: "deliveries" },
   { href: "/workspace/collections", label: "Collections", cap: "collections" },
   { href: "/workspace/reporting", label: "Reports", cap: "reporting" },
+  {
+    href: "/workspace/accounts",
+    label: "Account approvals",
+    cap: "approveAccounts",
+  },
+  { href: "/workspace/credit", label: "Customer credit", cap: "manageCredit" },
 ];
 export function WorkspaceShell({
   profile,

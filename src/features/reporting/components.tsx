@@ -1,6 +1,7 @@
 import { PageTitle, Empty } from "@/components/ui/shared";
 import { money } from "@/features/billing/money";
 import { salesReport, dates, type DateFilters } from "./queries";
+import { FinancialSummary } from "@/features/billing/financial-summary";
 export function DateFilter({ filters }: { filters: DateFilters }) {
   const range = dates(filters);
   return (
@@ -30,6 +31,7 @@ export async function ReportsView({ filters }: { filters: DateFilters }) {
         measures. Representative accounts see their own attributed orders.
       </PageTitle>
       <DateFilter filters={filters} />
+      <FinancialSummary data={report} />
       <div className="metric-grid">
         <div className="panel metric">
           <span className="eyebrow">Ordered in period</span>

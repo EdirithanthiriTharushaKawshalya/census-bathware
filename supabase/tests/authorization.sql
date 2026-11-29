@@ -159,5 +159,6 @@ set local role anon;
 select pg_temp.assert_true(not public.allow_sign_in('global-cap@example.invalid'),'global login quota enforced');
 reset role;
 select pg_temp.assert_true(not exists(select 1 from public.request_limits where bucket='login-email:'||encode(sha256(convert_to('global-cap@example.invalid','UTF8')),'hex')),'exhausted global quota creates no per-email rows');
+\ir registration-credit.sql
 rollback;
 \echo All SQL assertions passed; fixture data rolled back.

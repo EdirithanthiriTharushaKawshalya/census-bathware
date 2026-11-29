@@ -75,6 +75,21 @@ export function InvoiceRecord({
       {i.state === "void" && (
         <p className="notice">Void reason: {i.void_reason}</p>
       )}
+      <p className="notice">
+        Terms:{" "}
+        {i.terms === "credit"
+          ? "Trade credit / pay later"
+          : "Cash / payment due on receipt"}
+        .
+        {i.due_on
+          ? ` Due ${i.due_on}.`
+          : i.terms === "credit"
+            ? " Contact accounts to confirm the agreed due date."
+            : ""}{" "}
+        Pay the Census office by cash, bank transfer, or cheque and quote{" "}
+        {i.reference}. Accounts will record and reconcile your payment. Cheques
+        reduce the balance after clearance.
+      </p>
       <Link className="text-link no-print" href={`/orders/invoices/${i.id}`}>
         Open digital invoice
       </Link>

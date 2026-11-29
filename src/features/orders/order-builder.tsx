@@ -65,7 +65,9 @@ export function OrderBuilder({
           Payment terms
           <select name="terms">
             <option value="cash">Cash</option>
-            <option value="credit">Credit (subject to office review)</option>
+            <option value="credit">
+              Trade credit (approved accounts only)
+            </option>
           </select>
         </label>
         {reps.length > 0 && (

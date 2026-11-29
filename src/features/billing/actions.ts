@@ -1,14 +1,13 @@
 "use server";
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { refreshFinancialPages } from "@/lib/refresh-financial-pages";
 import { requireSession } from "@/features/auth/session";
 import { serverClient } from "@/lib/supabase/server";
 import { mutationResult } from "@/lib/supabase/result";
 import { parseMoney } from "./money";
 import type { ActionState } from "@/types/domain";
 function refresh() {
-  revalidatePath("/workspace");
-  revalidatePath("/orders");
+  refreshFinancialPages();
 }
 export async function issueInvoice(
   _state: ActionState,

@@ -7,8 +7,12 @@ export type Capability =
   | "deliveries"
   | "collections"
   | "reporting"
+  | "approveAccounts"
+  | "manageCredit"
   | "manageCatalogue";
 const grants: Record<Capability, readonly Role[]> = {
+  approveAccounts: ["admin"],
+  manageCredit: ["accounts", "management", "admin"],
   catalogue: ["customer", "rep", "office", "accounts", "management", "admin"],
   orders: ["customer", "rep", "office", "management", "admin"],
   enquiries: ["customer", "rep", "office", "management", "admin"],

@@ -4,6 +4,12 @@ import { requireSession } from "@/features/auth/session";
 import { queryResult } from "@/lib/supabase/result";
 import { dates, type DateFilters } from "@/features/reporting/queries";
 export type CollectionsReport = {
+  cash_received_minor: string;
+  bank_received_minor: string;
+  cheque_received_minor: string;
+  credit_outstanding_minor: string;
+  cash_outstanding_minor: string;
+  overdue_credit_minor: string;
   outstanding_minor: string;
   collection_minor: string;
   balances: {

@@ -1,5 +1,5 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { refreshFinancialPages } from "@/lib/refresh-financial-pages";
 import { requireSession } from "@/features/auth/session";
 import { serverClient } from "@/lib/supabase/server";
 import { mutationResult } from "@/lib/supabase/result";
@@ -33,7 +33,9 @@ export async function submitOrder(
     p_lines: p.lines,
     p_key: p.key,
   });
-  if (!error) revalidatePath("/orders");
+  if (!error) {
+    refreshFinancialPages();
+  }
   if (error) return mutationResult(error, "");
   const { data: order } = await client
     .from("orders")

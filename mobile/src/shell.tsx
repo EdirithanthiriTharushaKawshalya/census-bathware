@@ -12,6 +12,12 @@ import { ActionForm, Field, value } from "./ui";
 import { Navigation, Home } from "./navigation";
 import { Icon } from "./icons";
 import type { CartLine } from "./catalogue";
+const Register = lazy(() =>
+  import("./accounts").then((m) => ({ default: m.Register })),
+);
+const Accounts = lazy(() =>
+  import("./accounts").then((m) => ({ default: m.Accounts })),
+);
 
 const Catalogue = lazy(() =>
   import("./catalogue").then((m) => ({ default: m.Catalogue })),
@@ -36,6 +42,8 @@ const Reports = lazy(() =>
 );
 
 const tabs: { id: string; title: string; capability?: Capability }[] = [
+  { id: "accounts", title: "Account approvals", capability: "approveAccounts" },
+  { id: "credit", title: "Customer credit", capability: "manageCredit" },
   { id: "home", title: "Overview" },
   { id: "catalogue", title: "Catalogue", capability: "catalogue" },
   { id: "cart", title: "New order", capability: "orders" },
@@ -55,6 +63,7 @@ export function App() {
   const [revision, setRevision] = useState(0);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [notice, setNotice] = useState("");
+  const [registering, setRegistering] = useState(false);
   useEffect(() => {
     const listeners = [
       Network.addListener("networkStatusChange", (status) =>
@@ -62,6 +71,7 @@ export function App() {
       ),
       NativeApp.addListener("appStateChange", ({ isActive }) => {
         if (isActive) {
+          setRevision((x) => x + 1);
           db?.auth.startAutoRefresh();
           void db?.auth.getSession().then(({ data }) => {
             if (data.session)
@@ -169,89 +179,113 @@ export function App() {
           </section>
         ) : !profile ? (
           <section className="login">
-            <div className="login-welcome">
-              <p className="eyebrow">YOUR CENSUS WORKSPACE</p>
-              <h1>Welcome back.</h1>
-              <p>Good to have you here. Sign in to your trade account.</p>
-            </div>
-            <div className="login-form">
-              {authError && (
-                <p role="alert" className="notice error">
-                  {authError}
-                </p>
-              )}
-              <ActionForm
-                label="Sign in"
-                success="Signed in."
-                submit={async (form) => {
-                  const email = value(form, "email", 254).toLowerCase();
-                  if (
-                    !(await rpc<boolean>("allow_sign_in", { p_email: email }))
-                  )
-                    throw new Error(
-                      "Too many attempts. Wait a minute and try again.",
-                    );
-                  const { error } = await database().auth.signInWithPassword({
-                    email,
-                    password: String(form.get("password") || ""),
-                  });
-                  if (error)
-                    throw new Error(
-                      "Unable to sign in. Check your email and password.",
-                    );
-                  try {
-                    const next = await actor();
-                    setAuthError("");
-                    setProfile(next);
-                    location.hash = "home";
-                  } catch (error) {
-                    await database().auth.signOut({ scope: "local" });
-                    throw error;
-                  }
-                }}
-              >
-                <Field label="Email">
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    maxLength={254}
-                    autoComplete="username"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                  />
-                </Field>
-                <div className="password-field">
-                  <Field label="Password">
-                    <input
-                      name="password"
-                      type={passwordVisible ? "text" : "password"}
-                      required
-                      maxLength={128}
-                      autoComplete="current-password"
-                    />
-                  </Field>
-                  <button
-                    type="button"
-                    className="password-toggle"
-                    aria-label={
-                      passwordVisible ? "Hide password" : "Show password"
-                    }
-                    aria-pressed={passwordVisible}
-                    onClick={() => setPasswordVisible((value) => !value)}
-                  >
-                    <Icon name="eye" size={20} />
-                  </button>
+            {registering ? (
+              <>
+                <Suspense fallback={<p role="status">Loading registration…</p>}>
+                  <Register />
+                </Suspense>
+                <button
+                  className="secondary"
+                  onClick={() => setRegistering(false)}
+                >
+                  Back to sign in
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="login-welcome">
+                  <p className="eyebrow">YOUR CENSUS WORKSPACE</p>
+                  <h1>Welcome back.</h1>
+                  <p>Good to have you here. Sign in to your trade account.</p>
                 </div>
-              </ActionForm>
-              <p className="login-help">
-                Need access? Contact the Census office.
-              </p>
-            </div>
-            <p className="login-security">
-              <Icon name="shield" size={16} />
-              Secure access. Your business, protected.
-            </p>
+                <div className="login-form">
+                  {authError && (
+                    <p role="alert" className="notice error">
+                      {authError}
+                    </p>
+                  )}
+                  <ActionForm
+                    label="Sign in"
+                    success="Signed in."
+                    submit={async (form) => {
+                      const email = value(form, "email", 254).toLowerCase();
+                      if (
+                        !(await rpc<boolean>("allow_sign_in", {
+                          p_email: email,
+                        }))
+                      )
+                        throw new Error(
+                          "Too many attempts. Wait a minute and try again.",
+                        );
+                      const { error } =
+                        await database().auth.signInWithPassword({
+                          email,
+                          password: String(form.get("password") || ""),
+                        });
+                      if (error)
+                        throw new Error(
+                          "Unable to sign in. Check your email and password.",
+                        );
+                      try {
+                        const next = await actor();
+                        setAuthError("");
+                        setProfile(next);
+                        location.hash = "home";
+                      } catch (error) {
+                        await database().auth.signOut({ scope: "local" });
+                        throw error;
+                      }
+                    }}
+                  >
+                    <Field label="Email">
+                      <input
+                        name="email"
+                        type="email"
+                        required
+                        maxLength={254}
+                        autoComplete="username"
+                        autoCapitalize="none"
+                        spellCheck={false}
+                      />
+                    </Field>
+                    <div className="password-field">
+                      <Field label="Password">
+                        <input
+                          name="password"
+                          type={passwordVisible ? "text" : "password"}
+                          required
+                          maxLength={128}
+                          autoComplete="current-password"
+                        />
+                      </Field>
+                      <button
+                        type="button"
+                        className="password-toggle"
+                        aria-label={
+                          passwordVisible ? "Hide password" : "Show password"
+                        }
+                        aria-pressed={passwordVisible}
+                        onClick={() => setPasswordVisible((value) => !value)}
+                      >
+                        <Icon name="eye" size={20} />
+                      </button>
+                    </div>
+                  </ActionForm>
+                  <p className="login-help">
+                    <button
+                      className="secondary"
+                      onClick={() => setRegistering(true)}
+                    >
+                      Create a trade account
+                    </button>
+                  </p>
+                </div>
+                <p className="login-security">
+                  <Icon name="shield" size={16} />
+                  Secure access. Your business, protected.
+                </p>
+              </>
+            )}
           </section>
         ) : (
           <>
@@ -298,6 +332,9 @@ export function App() {
                         });
                       }}
                     />
+                  )}
+                  {(screen === "accounts" || screen === "credit") && (
+                    <Accounts credit={screen === "credit"} refresh={refresh} />
                   )}
                   {screen === "cart" && (
                     <Cart profile={profile} lines={cart} setLines={setCart} />

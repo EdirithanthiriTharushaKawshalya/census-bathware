@@ -8,8 +8,8 @@ const config: CapacitorConfig = {
   android: { allowMixedContent: false },
   ios: { contentInset: "automatic" },
   plugins: {
-    SplashScreen: { launchAutoHide: false, backgroundColor: "#102f2b" },
-    StatusBar: { style: "LIGHT", backgroundColor: "#102f2b" },
+    SplashScreen: { launchAutoHide: false, backgroundColor: "#111827" },
+    StatusBar: { style: "LIGHT", backgroundColor: "#111827" },
   },
 };
 export default config;

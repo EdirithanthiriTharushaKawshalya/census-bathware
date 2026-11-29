@@ -390,7 +390,7 @@ export function Cart({
                   <select name="terms">
                     <option value="cash">Cash</option>
                     <option value="credit">
-                      Credit (subject to office policy)
+                      Trade credit (approved accounts only)
                     </option>
                   </select>
                 </Field>

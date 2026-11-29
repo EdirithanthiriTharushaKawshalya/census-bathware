@@ -9,6 +9,8 @@ export type Destination = {
   capability?: Capability;
 };
 export const descriptions: Record<string, string> = {
+  accounts: "Review and approve new customer registrations",
+  credit: "Approve customer limits and repayment terms",
   catalogue: "Explore products, finishes & prices",
   cart: "Review and send your next order",
   orders: "Track orders and delivery progress",

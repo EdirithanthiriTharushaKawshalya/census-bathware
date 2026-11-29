@@ -94,6 +94,8 @@ export type Payment = {
   note: string;
 };
 export type Invoice = {
+  terms?: "cash" | "credit";
+  due_on?: string | null;
   id: string;
   reference: string;
   order_id: string;

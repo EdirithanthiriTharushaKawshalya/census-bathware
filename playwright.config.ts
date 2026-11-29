@@ -15,5 +15,9 @@ export default defineConfig({
         url: "http://localhost:3100",
         reuseExistingServer: true,
         timeout: 120000,
+        env: {
+          NEXT_PUBLIC_SUPABASE_URL: "",
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
+        },
       },
 });

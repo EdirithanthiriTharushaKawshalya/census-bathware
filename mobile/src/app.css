@@ -1,10 +1,10 @@
 @import url("./theme.css");
 :root {
-  --ink: #172f2a;
-  --muted: #657064;
-  --green: #225d4b;
-  --line: #e5e9e3;
-  --paper: #f6f7f3;
+  --ink: #111827;
+  --muted: #446490;
+  --blue: #185abd;
+  --line: #e0e5eb;
+  --paper: #f3f5f7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -42,7 +42,7 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 a {
-  color: var(--green);
+  color: var(--blue);
 }
 button {
   cursor: pointer;
@@ -131,7 +131,7 @@ strong {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: #f6f7f3f5;
+  background: #f3f5f7f5;
   backdrop-filter: blur(16px);
 }
 .signed-in .app-header > div {
@@ -169,7 +169,7 @@ section > h1 + p {
   padding: 20px;
   margin: 16px 0;
   min-width: 0;
-  box-shadow: 0 3px 12px #223a2e03;
+  box-shadow: 0 3px 12px #14191f03;
 }
 .card > h2 {
   margin: 6px 0 12px;
@@ -177,7 +177,7 @@ section > h1 + p {
 .card > p {
   margin: 8px 0;
   font-size: 14px;
-  color: #637469;
+  color: #456592;
 }
 .card > p strong {
   color: var(--ink);
@@ -194,10 +194,10 @@ section > h1 + p {
   display: inline-block;
   border-radius: 6px;
   padding: 5px 8px;
-  background: #eff4ec;
+  background: #eceff4;
   letter-spacing: 0.8px;
   font-size: 10px !important;
-  color: #466650;
+  color: #375175;
 }
 .grid {
   display: grid;
@@ -214,7 +214,7 @@ section > h1 + p {
   margin: 16px 0;
   font-size: 12px;
   font-weight: 650;
-  color: #42554c;
+  color: #304767;
   min-width: 0;
 }
 input,
@@ -224,9 +224,9 @@ textarea {
   min-width: 0;
   max-width: 100%;
   min-height: 50px;
-  border: 1px solid #dfe5dc;
+  border: 1px solid #dadfe7;
   border-radius: 12px;
-  background: #fafbf8;
+  background: #f8f9fb;
   padding: 12px 14px;
   color: var(--ink);
   font-size: 16px;
@@ -234,7 +234,7 @@ textarea {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #8f9a92;
+  color: #8f949a;
 }
 textarea {
   min-height: 100px;
@@ -243,7 +243,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #739680;
+  border-color: #587db1;
   background: #fff;
 }
 input[type="file"] {
@@ -251,8 +251,8 @@ input[type="file"] {
 }
 input[type="file"]::file-selector-button {
   border: 0;
-  background: #e8eee4;
-  color: var(--green);
+  background: #e4e8ee;
+  color: var(--blue);
   border-radius: 6px;
   padding: 8px;
   margin-right: 8px;
@@ -263,7 +263,7 @@ input[type="date"] {
 }
 button {
   border: 1px solid transparent;
-  background: var(--green);
+  background: var(--blue);
   color: white;
   min-height: 48px;
   padding: 12px 18px;
@@ -281,9 +281,9 @@ button {
   overflow-wrap: anywhere;
 }
 button.secondary {
-  background: #edf2e9;
-  color: var(--green);
-  border-color: #e0e7da;
+  background: #e9edf2;
+  color: var(--blue);
+  border-color: #dadfe7;
 }
 .card > button {
   width: 100%;
@@ -344,13 +344,13 @@ fieldset:disabled .form-actions > button[type="submit"]::before {
   width: 21px;
   height: 21px;
   min-height: 21px;
-  accent-color: var(--green);
+  accent-color: var(--blue);
 }
 .notice {
   padding: 14px 16px;
-  border: 1px solid #d6e6d3;
-  background: #edf5e9;
-  color: #315943;
+  border: 1px solid #d3dbe6;
+  background: #e9eef5;
+  color: #2c415e;
   border-radius: 12px;
   font-size: 13px;
   margin: 14px 0;
@@ -385,13 +385,13 @@ fieldset:disabled .form-actions > button[type="submit"]::before {
 }
 .empty {
   margin: 22px 0;
-  background: #edf1e9;
-  border: 1px dashed #d6dfd1;
+  background: #e9ecf1;
+  border: 1px dashed #d1d7df;
   border-radius: 16px;
   padding: 36px 20px;
   text-align: center;
   font-size: 14px;
-  color: #74806f;
+  color: #4c70a3;
 }
 .muted {
   color: var(--muted);
@@ -462,7 +462,7 @@ fieldset:disabled .form-actions > button[type="submit"]::before {
   max-width: none;
   height: 210px;
   object-fit: contain;
-  background: #edf0e9;
+  background: #e8ecf1;
   margin: -20px -20px 18px;
   border-radius: 18px 18px 0 0;
 }
@@ -470,9 +470,9 @@ fieldset:disabled .form-actions > button[type="submit"]::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a4b29d;
+  color: #9da6b2;
   background:
-    radial-gradient(ellipse at 50% 70%, #dce5d4, transparent 65%), #eef2e9;
+    radial-gradient(ellipse at 50% 70%, #d4dbe5, transparent 65%), #e9edf2;
 }
 .product-placeholder svg {
   width: 72px;
@@ -509,8 +509,8 @@ fieldset:disabled .form-actions > button[type="submit"]::before {
 .filters > button {
   grid-column: 1/-1;
   min-height: 44px;
-  background: #edf2e9;
-  color: var(--green);
+  background: #e9edf2;
+  color: var(--blue);
   font-size: 13px;
 }
 details {
@@ -534,7 +534,7 @@ summary::after {
   content: "+";
   font-size: 22px;
   font-weight: 400;
-  color: var(--green);
+  color: var(--blue);
 }
 details[open] > summary::after {
   content: "−";
@@ -551,10 +551,10 @@ li {
   font-size: 13px;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
-  color: #627066;
+  color: #43638f;
 }
 footer {
-  color: #8b958c;
+  color: #8b8f95;
   text-align: center;
   font-size: 10px;
   letter-spacing: 0.3px;
@@ -599,13 +599,13 @@ footer {
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: 10px 22px 22px;
-  box-shadow: 0 8px 30px #263a2c04;
+  box-shadow: 0 8px 30px #14191f04;
 }
 .login .field {
   margin: 20px 0;
 }
 .login input {
-  background: #f7f8f4;
+  background: #f4f6f8;
   min-height: 54px;
 }
 .login .form-actions {
@@ -626,7 +626,7 @@ footer {
   align-items: center;
   gap: 7px;
   font-size: 10px;
-  color: #65745d;
+  color: #43628e;
   margin: 26px 0;
 }
 .password-field {
@@ -640,7 +640,7 @@ footer {
   right: 5px;
   bottom: 5px;
   background: transparent;
-  color: #7b8c7a;
+  color: #567cb0;
   min-height: 44px;
   width: 44px;
   padding: 0;
@@ -657,7 +657,7 @@ footer {
   margin: 6px 0;
 }
 .home-greeting h1 span {
-  color: #92a27d;
+  color: #7d8ca2;
 }
 .home-greeting p:last-child {
   font-size: 13px;
@@ -673,8 +673,8 @@ footer {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #e8eddc;
-  color: #557044;
+  background: #dce3ed;
+  color: #3a557a;
   font-size: 18px;
   border: 4px solid #fff;
   flex-shrink: 0;
@@ -683,7 +683,7 @@ footer {
   display: block;
   position: relative;
   overflow: hidden;
-  background: #204f40;
+  background: #14191f;
   color: #fff;
   border-radius: 22px;
   padding: 26px 24px;
@@ -693,7 +693,7 @@ footer {
 .feature-kicker {
   font-size: 8px;
   letter-spacing: 1.8px;
-  color: #c5d5bb;
+  color: #bbc6d5;
   font-weight: 600;
   position: relative;
   z-index: 1;
@@ -712,7 +712,7 @@ footer {
   display: inline-flex;
   align-items: center;
   gap: 15px;
-  color: #e4eccb;
+  color: #cbd9ec;
   font-size: 11px;
   position: relative;
   z-index: 1;
@@ -727,7 +727,7 @@ footer {
 }
 .feature-art i {
   position: absolute;
-  border: 1px solid #93b39b3d;
+  border: 1px solid #93a0b33d;
   border-radius: 100px 100px 0 0;
   inset: 0;
 }
@@ -773,8 +773,8 @@ footer {
   place-items: center;
   width: 40px;
   height: 40px;
-  color: #517044;
-  background: #edf2e6;
+  color: #3a557a;
+  background: #e6ebf2;
   border-radius: 12px;
   flex-shrink: 0;
 }
@@ -792,7 +792,7 @@ footer {
   justify-content: space-between;
   width: 100%;
   font-size: 10px;
-  color: #65745d;
+  color: #43628e;
 }
 .workspace-list {
   border: 1px solid var(--line);
@@ -824,12 +824,12 @@ footer {
   margin-top: 3px;
 }
 .workspace-list > a > svg {
-  color: #a6b09e;
+  color: #9ea6b0;
 }
 .workspace-list .module-icon {
   width: 35px;
   height: 35px;
-  background: #f2f5ee;
+  background: #eef1f5;
   border-radius: 10px;
 }
 .workspace-list .module-icon svg {
@@ -842,7 +842,7 @@ footer {
   justify-content: center;
   gap: 7px;
   font-size: 10px;
-  color: #65745d;
+  color: #43628e;
   margin-top: 25px;
 }
 .bottom-nav {
@@ -856,10 +856,10 @@ footer {
   justify-content: space-around;
   background: #fffffffa;
   backdrop-filter: blur(18px);
-  border-top: 1px solid #e1e7dd;
+  border-top: 1px solid #dce1e8;
   padding: 8px max(8px, env(safe-area-inset-right))
     calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-  box-shadow: 0 -6px 24px #23372d05;
+  box-shadow: 0 -6px 24px #14191f05;
 }
 .bottom-nav > a,
 .bottom-nav > button {
@@ -872,7 +872,7 @@ footer {
   text-decoration: none;
   background: transparent;
   border: 0;
-  color: #657060;
+  color: #43628d;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.4;
@@ -883,11 +883,11 @@ footer {
 }
 .bottom-nav > a[aria-current],
 .bottom-nav > button.selected {
-  color: var(--green);
+  color: var(--blue);
   font-weight: 700;
 }
 .bottom-nav > a[aria-current] .nav-icon {
-  background: #eaf0e3;
+  background: #e3e8f0;
   border-radius: 15px;
 }
 .nav-icon {
@@ -922,13 +922,13 @@ footer {
   position: fixed;
   inset: auto 0 0;
   margin: 0 auto;
-  background: #f9faf7;
+  background: #f7f8fa;
   color: var(--ink);
-  box-shadow: 0 -15px 60px #16382f21;
+  box-shadow: 0 -15px 60px #14191f21;
   overscroll-behavior: contain;
 }
 .menu-sheet::backdrop {
-  background: #102d236b;
+  background: #184e9a6b;
   backdrop-filter: blur(3px);
 }
 body:has(dialog[open]) {
@@ -937,7 +937,7 @@ body:has(dialog[open]) {
 .sheet-handle {
   width: 35px;
   height: 4px;
-  background: #d5ddcf;
+  background: #cfd5dd;
   border-radius: 9px;
   margin: 0 auto 18px;
 }
@@ -961,14 +961,14 @@ body:has(dialog[open]) {
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  background: #e9eee3;
-  color: var(--green);
+  background: #e3e8ee;
+  color: var(--blue);
 }
 .menu-profile {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #edf2e7;
+  background: #e7ecf2;
   border-radius: 14px;
   padding: 12px;
 }
@@ -979,7 +979,7 @@ body:has(dialog[open]) {
   display: block;
   text-transform: capitalize;
   font-size: 11px;
-  color: #7f8e72;
+  color: #5278ae;
 }
 .section-menu {
   margin: 12px 0;
@@ -1001,10 +1001,10 @@ body:has(dialog[open]) {
 .section-menu .module-icon {
   width: 34px;
   height: 34px;
-  background: #eef2e9;
+  background: #e9edf2;
 }
 .section-menu > a > svg {
-  color: #a7b39b;
+  color: #9ba5b3;
 }
 .logout-button {
   display: flex;
@@ -1036,8 +1036,8 @@ summary:focus-visible {
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: #e3eadb;
-  color: #78906b;
+  background: #dbe1ea;
+  color: #5076ab;
   margin: 0 auto 14px;
 }
 .loading-state {
@@ -1049,7 +1049,7 @@ summary:focus-visible {
   height: 160px;
   margin: 16px 0;
   border-radius: 18px;
-  background: linear-gradient(110deg, #e7ecdf 8%, #f0f3eb 18%, #e7ecdf 33%);
+  background: linear-gradient(110deg, #dfe4ec 8%, #ebeef3 18%, #dfe4ec 33%);
   background-size: 200% 100%;
   animation: shimmer 1.5s linear infinite;
 }

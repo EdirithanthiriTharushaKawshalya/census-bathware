@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Delivery, Enquiry, Order, Profile } from "@/types/domain";
 import { money } from "@/features/billing/money";
+import { FinancialSummary } from "@/features/billing/financial-summary";
 import type { SalesReport } from "@/features/reporting/queries";
 import type { CollectionsReport } from "@/features/collections/queries";
 import { check, database, rpc } from "./client";
@@ -314,6 +315,7 @@ export function Enquiries({
   );
 }
 export function Reports({ collections }: { collections: boolean }) {
+  const [revision, setRevision] = useState(0);
   const [range, setRange] = useState({
     from: `${new Date().getUTCFullYear()}-01-01`,
     to: today(),
@@ -336,6 +338,7 @@ export function Reports({ collections }: { collections: boolean }) {
             return;
           }
           setRange({ from, to });
+          setRevision((x) => x + 1);
         }}
       >
         <Field label="From">
@@ -351,10 +354,13 @@ export function Reports({ collections }: { collections: boolean }) {
           <input name="to" type="date" defaultValue={range.to} required />
         </Field>
         <button>Apply dates</button>
+        <button type="button" onClick={() => setRevision((x) => x + 1)}>
+          Refresh report
+        </button>
       </form>
       {collections ? (
         <Data
-          key={JSON.stringify(range)}
+          key={`${JSON.stringify(range)}:${revision}`}
           load={() =>
             rpc<CollectionsReport>("collections_report", {
               p_from: range.from,
@@ -364,6 +370,7 @@ export function Reports({ collections }: { collections: boolean }) {
         >
           {(report) => (
             <>
+              <FinancialSummary data={report} mobile />
               <div className="card">
                 <h2>Outstanding {money(report.outstanding_minor)}</h2>
                 <p>
@@ -405,7 +412,7 @@ export function Reports({ collections }: { collections: boolean }) {
         </Data>
       ) : (
         <Data
-          key={JSON.stringify(range)}
+          key={`${JSON.stringify(range)}:${revision}`}
           load={() =>
             rpc<SalesReport>("sales_report", {
               p_from: range.from,
@@ -415,6 +422,7 @@ export function Reports({ collections }: { collections: boolean }) {
         >
           {(report) => (
             <>
+              <FinancialSummary data={report} mobile />
               <div className="card">
                 <p>Ordered {money(report.ordered_minor)}</p>
                 <p>Invoiced {money(report.invoiced_minor)}</p>

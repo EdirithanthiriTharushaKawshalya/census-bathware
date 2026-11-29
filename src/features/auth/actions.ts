@@ -4,6 +4,39 @@ import { redirect } from "next/navigation";
 import { serverClient } from "@/lib/supabase/server";
 import { supabaseConfig } from "@/lib/env/public";
 import type { ActionState } from "@/types/domain";
+import { registrationSchema, registrationMessage } from "./registration";
+export async function register(
+  _state: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  if (!supabaseConfig())
+    return {
+      ok: false,
+      message: "Registration is unavailable until the portal is connected.",
+    };
+  const parsed = registrationSchema.safeParse(Object.fromEntries(form));
+  if (!parsed.success)
+    return {
+      ok: false,
+      message:
+        "Complete all business details, enter a valid email, and use a password of 12–128 characters.",
+    };
+  const { email, password, ...details } = parsed.data;
+  const client = await serverClient();
+  const { error } = await client.auth.signUp({
+    email,
+    password,
+    options: { data: { ...details, registration: "customer" } },
+  });
+  if (error)
+    return {
+      ok: false,
+      message:
+        "Unable to register. Please try again later or contact the office if you already have an account.",
+    };
+  await client.auth.signOut();
+  return { ok: true, message: registrationMessage };
+}
 export async function signIn(
   _state: ActionState,
   form: FormData,

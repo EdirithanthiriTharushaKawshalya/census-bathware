@@ -42,7 +42,9 @@ export async function actor(): Promise<Profile> {
       .single(),
   ) as Profile;
   if (!profile?.active)
-    throw new Error("Your account is inactive. Contact the office.");
+    throw new Error(
+      "Your account is pending approval or inactive. Contact the Census office for help with your account.",
+    );
   if (profile.role === "customer") {
     const customer = check(
       await client

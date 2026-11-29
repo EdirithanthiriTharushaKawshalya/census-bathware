@@ -55,6 +55,29 @@ async function mock(
         >;
         calls.push({ name, params });
         if (name === "allow_sign_in") json = true;
+        else if (name === "sales_report")
+          json = {
+            ordered_minor: "125000",
+            invoiced_minor: "125000",
+            fulfilled_minor: "0",
+            cash_sales_minor: "25000",
+            credit_sales_minor: "100000",
+            monthly: [],
+            representatives: [],
+          };
+        else if (name === "collections_report")
+          json = {
+            outstanding_minor: "100000",
+            collection_minor: "25000",
+            balances: [],
+            pending: [],
+            cash_received_minor: "10000",
+            bank_received_minor: "15000",
+            cheque_received_minor: "0",
+            credit_outstanding_minor: "100000",
+            cash_outstanding_minor: "0",
+            overdue_credit_minor: "0",
+          };
         else if (name === "catalogue_page")
           json = {
             total: 1,
@@ -113,7 +136,27 @@ async function mock(
           ? approved
             ? { id: customerId }
             : null
-          : [{ id: customerId, shop_name: "Demo Hardware", approved: true }];
+          : [
+              {
+                id: customerId,
+                user_id: uid,
+                shop_name: "Demo Hardware",
+                approved: true,
+                credit_enabled: true,
+                credit_limit_minor: 500000,
+                credit_days: 30,
+              },
+            ];
+      else if (name === "account_requests")
+        json = [
+          {
+            user_id: uid,
+            email: "new@example.com",
+            status: "pending",
+            reason: "",
+            profiles: { full_name: "New Buyer" },
+          },
+        ];
       else if (name === "invoices")
         json = [
           {
@@ -473,4 +516,107 @@ test("mobile form actions have consistent spacing and fit narrow cards", async (
       });
     }
   }
+});
+
+test("finance reports separate sales terms from receipts and refresh unchanged dates", async ({
+  page,
+}) => {
+  const calls = await mock(page, "accounts");
+  await expect(
+    page.getByRole("heading", { name: /Hello, Demo/ }),
+  ).toBeVisible();
+  await page.goto("/#collections");
+  await expect(
+    page.getByRole("heading", { name: "Cash & credit summary" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Cash received in period", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Credit outstanding now", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Apply dates" }).click();
+  await expect
+    .poll(() => calls.filter((c) => c.name === "collections_report").length)
+    .toBe(2);
+  await page.getByRole("button", { name: "Refresh report" }).click();
+  await expect
+    .poll(() => calls.filter((c) => c.name === "collections_report").length)
+    .toBe(3);
+  await page.goto("/#reporting");
+  await expect(
+    page.getByText("Cash terms: invoiced in period", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Credit terms: invoiced in period", { exact: true }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: "test-results/mobile/blue-financial-report.png",
+    fullPage: true,
+  });
+});
+
+test("mobile registration requests an inactive customer account and explains approval", async ({
+  page,
+}) => {
+  await page.goto("/");
+  let metadata: Record<string, unknown> = {};
+  await page.route(
+    "https://census-mobile-test.supabase.co/auth/v1/signup*",
+    async (route) => {
+      metadata = route.request().postDataJSON();
+      await route.fulfill({
+        json: { id: uid, email: "new@example.com", identities: [] },
+      });
+    },
+  );
+  await page.getByRole("button", { name: "Create a trade account" }).click();
+  await page.getByLabel("Full name").fill("New Buyer");
+  await page.getByLabel("Business / shop name").fill("New Shop");
+  await page.getByLabel("Phone", { exact: true }).fill("0111234567");
+  await page.getByLabel("Business address").fill("123 Test Road");
+  await page.getByLabel("Email", { exact: true }).fill("new@example.com");
+  await page
+    .getByLabel("Password (12 or more characters)")
+    .fill("a-test-password");
+  await page.getByRole("button", { name: "Request account" }).click();
+  await expect(page.getByRole("status")).toContainText("Registration complete");
+  expect(metadata.data).toMatchObject({
+    registration: "customer",
+    shop_name: "New Shop",
+  });
+  expect(metadata.data).not.toHaveProperty("role");
+  await expect(page.getByRole("navigation")).toHaveCount(0);
+});
+
+test("admin reviews customer applications and accounts manages credit terms", async ({
+  page,
+}) => {
+  const calls = await mock(page, "admin");
+  await expect(
+    page.getByRole("heading", { name: /Hello, Demo/ }),
+  ).toBeVisible();
+  await page.goto("/#accounts");
+  await expect(
+    page.getByRole("heading", { name: "Account approvals" }),
+  ).toBeVisible();
+  await page.getByLabel("Review note").fill("Business verified");
+  await page.getByRole("button", { name: "Save decision" }).click();
+  await expect
+    .poll(() => calls.find((c) => c.name === "review_account"))
+    .toBeTruthy();
+  expect(calls.find((c) => c.name === "review_account")?.params).toMatchObject({
+    p_status: "approved",
+    p_reason: "Business verified",
+  });
+  await page.goto("/#credit");
+  await page.getByLabel("Limit (LKR)").fill("10000.25");
+  await page.getByLabel("Reason", { exact: true }).fill("New approved limit");
+  await page.getByRole("button", { name: "Save credit terms" }).click();
+  await expect
+    .poll(() => calls.find((c) => c.name === "set_customer_credit"))
+    .toBeTruthy();
+  expect(
+    calls.find((c) => c.name === "set_customer_credit")?.params.p_limit_minor,
+  ).toBe(1000025);
 });

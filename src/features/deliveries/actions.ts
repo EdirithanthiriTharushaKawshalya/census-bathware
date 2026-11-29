@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { refreshFinancialPages } from "@/lib/refresh-financial-pages";
 import { requireSession } from "@/features/auth/session";
 import { serverClient } from "@/lib/supabase/server";
 import { mutationResult } from "@/lib/supabase/result";
@@ -69,8 +70,7 @@ export async function updateDelivery(
     p_items: items,
   });
   if (!error) {
-    revalidatePath("/workspace/deliveries");
-    revalidatePath("/orders");
+    refreshFinancialPages();
   }
   return mutationResult(
     error,

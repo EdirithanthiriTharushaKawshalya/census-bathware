@@ -54,6 +54,8 @@ test("protected customer and staff routes show setup instead of granting access"
     "/workspace/deliveries",
     "/workspace/collections",
     "/workspace/reporting",
+    "/workspace/accounts",
+    "/workspace/credit",
   ]) {
     const response = await page.request.get(path, { maxRedirects: 0 });
     expect(response.headers()["cache-control"]).toContain("no-store");
@@ -64,6 +66,29 @@ test("protected customer and staff routes show setup instead of granting access"
       page.getByRole("heading", { name: "Connect your workspace" }),
     ).toBeVisible();
   }
+});
+
+test("registration explains approval and fails safely without a connection", async ({
+  page,
+}) => {
+  await page.goto("/sign-in");
+  await page.getByRole("link", { name: "Create a trade account" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Create your trade account" }),
+  ).toBeVisible();
+  await page.getByLabel("Full name").fill("Test Buyer");
+  await page.getByLabel("Business / shop name").fill("Test Shop");
+  await page.getByLabel("Phone", { exact: true }).fill("0111234567");
+  await page.getByLabel("Business address").fill("123 Test Road");
+  await page.getByLabel("Email", { exact: true }).fill("buyer@example.invalid");
+  await page
+    .getByLabel("Password (at least 12 characters)")
+    .fill("a-test-password");
+  await page.getByRole("button", { name: "Request an account" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Registration is unavailable" }),
+  ).toContainText("Registration is unavailable");
+  await expect(page).toHaveURL(/\/register$/);
 });
 test("sign-in explains missing connection and cannot pretend to authenticate", async ({
   page,

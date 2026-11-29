@@ -2,11 +2,17 @@
 
 A Next.js 16.4.6 App Router trade portal using TypeScript, Tailwind CSS, npm, and Supabase. Reuses the installed scaffold. No Supabase credentials are required to build or view the public site.
 
-## Existing project: security and image upgrade
+## Registration, credit and blue theme upgrade
+
+For an existing database with the four earlier migrations applied, run `supabase/migrations/202611290001_registration_and_credit.sql` and then `supabase/migrations/202611290002_manual_account_approval.sql` in the trusted Supabase SQL Editor. Apply the migration before deploying the updated web/mobile clients. Existing accounts and financial records are preserved. Enable email signup and turn off Confirm email in Supabase Authentication, then rebuild/redeploy the website and rebuild/sync the mobile app. See [rollout and acceptance checks](docs/registration-credit-rollout.md).
+
+Customers register at `/register` or **Create a trade account** in the mobile app. An active administrator reviews applications under **Account approvals**. Accounts, management and administrators manage **Customer credit**. Credit is trade credit settled offline by cash, bank transfer or cheque; no card processing is involved. Reports separate cash/credit invoice values, received funds and current outstanding debt.
+
+## Earlier security and image upgrade
 
 The website also has a bundled Capacitor mobile app for Android and iPhone. See [mobile setup, Android APK, iPhone build and release checks](docs/mobile-app.md). Existing Next.js commands still run the website. Use `npm run mobile:dev` for mobile preview or `npm run mobile:apk` to create a test Android APK.
 
-If you already ran the original three migrations, run **only** `supabase/migrations/202611260001_security_and_images.sql` in the trusted Supabase SQL Editor. Do not rerun the old migrations. The new migration is required for protected sign-in, paginated catalogue browsing and optimized uploads.
+If you already ran the original three migrations, first run `supabase/migrations/202611260001_security_and_images.sql`, then the two registration migrations above in the trusted Supabase SQL Editor. Do not rerun the old migrations. The new migration is required for protected sign-in, paginated catalogue browsing and optimized uploads.
 
 Add a **fresh** server-only secret to your existing ignored `.env.local` (preserve the URL and publishable key):
 
@@ -48,7 +54,7 @@ The browser suite requires Google Chrome and checks the **unconfigured** app bef
 
    Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the project's Connect/API settings. Set `SUPABASE_SECRET_KEY` only on the server for sanitized image uploads. `.env.local` is ignored by Git.
 
-3. Review and apply all four `supabase/migrations/*.sql` files in filename order for a new project through the trusted Supabase SQL Editor, or, **when you choose to apply them to your remote project**, use the CLI:
+3. Review and apply all six `supabase/migrations/*.sql` files in filename order for a new project through the trusted Supabase SQL Editor, or, **when you choose to apply them to your remote project**, use the CLI:
 
    ```powershell
    supabase login
@@ -59,9 +65,9 @@ The browser suite requires Google Chrome and checks the **unconfigured** app bef
 
    Do not include seed data in a production push. No remote migration or seed command was run during implementation.
 
-4. In Supabase Authentication settings, turn off public user signup and configure your production site URL. Create/invite each individual through Auth > Users. Use email/password; have users securely set their own password. Use Supabase's trusted password-recovery process for resets. Never share accounts or put passwords in SQL/Git. There is no public registration or privilege-granting signup trigger.
-5. Provision the first admin using `supabase/provision-account.sql` in the trusted SQL Editor. Set the exact existing Auth email, full name, and `admin` role in its three values. This is an administrative operation, not application code. Repeat for other users with `customer`, `rep`, `office`, `delivery`, `accounts`, `management`, or `admin` as appropriate. Profiles must be active. Never derive roles from user-editable metadata.
-6. For each customer role, create an approved `customers` row linked by `user_id`; instructions are in the provisioning script. Offline shops may have no Auth user. Insert trusted `customer_assignments` rows for reps. An approved shop and active customer profile are both required for customer access.
+4. In Supabase Authentication settings, enable public email signup, turn off Confirm email, and require passwords of at least 12 characters. Customers self-register and wait for admin approval. Staff are still created/invited through Auth > Users and provisioned by a trusted administrator. Use Supabase's trusted password-recovery process for resets. Never share accounts or put passwords in SQL/Git. The signup trigger always creates inactive, unapproved customer records and never accepts roles from metadata.
+5. Provision the first admin using `supabase/provision-account.sql` in the trusted SQL Editor. Set the exact existing Auth email, full name, and `admin` role in its three values. This is an administrative operation, not application code. Repeat for staff with `rep`, `office`, `delivery`, `accounts`, `management`, or `admin` as appropriate. Profiles must be active. Never derive roles from user-editable metadata.
+6. New customers self-register and are approved through **Account approvals**. Existing manually provisioned customer accounts remain supported; instructions are in the provisioning script. Offline shops may have no Auth user. Insert trusted `customer_assignments` rows for reps. An approved shop and active customer profile are both required for customer access.
 7. Optionally, on a **development** project only, run `supabase/seed.sql` in its SQL Editor. It adds fictional shops and five product variants, no Auth users or permissions. Link the demo shops to separately provisioned customer users and assign reps using the trusted examples. Place demo orders through the portal to exercise the real transaction flow.
 8. Restart `npm.cmd run dev`, sign in with an active approved account and visit `/workspace`. Verify catalogue browsing, an order, office-issued invoice, payment, delivery assignment and collections report using separate role accounts. Follow [connection acceptance checks](docs/verification.md). The private Storage bucket and policies are created by migration 1; no public bucket setup is needed.
 

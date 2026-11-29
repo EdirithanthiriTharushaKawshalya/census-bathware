@@ -6,7 +6,7 @@ Use only in the chosen demo project. These steps do not launch the website or cr
 
 Your unique demo passwords are in the local ignored file `.tmp/demo-login-details.txt`. They are not in Git or in SQL. They are demo passwords only; do not reuse them for the real business.
 
-In Supabase **Authentication > Users**, use **Add user > Create new user** for each email below. Set its matching password from the local file. Enable **Auto Confirm User** if shown. Do not send invitations: `example.com` addresses are reserved example addresses and do not receive verification email. Public signup stays disabled.
+In Supabase **Authentication > Users**, use **Add user > Create new user** for each email below. Set its matching password from the local file. Enable **Auto Confirm User** if shown. Do not send invitations: `example.com` addresses are reserved example addresses and do not receive verification email. Public email signup may be enabled for real customer applications; these demo staff/accounts are created through the trusted process.
 
 | Email                            | Role              |
 | -------------------------------- | ----------------- |

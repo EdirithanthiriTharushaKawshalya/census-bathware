@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("website entry and sign-in fit phone, tablet and desktop widths", async ({
   page,
 }) => {
-  for (const path of ["/", "/sign-in", "/setup"]) {
+  for (const path of ["/", "/sign-in", "/register", "/setup"]) {
     await page.goto(path);
     for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });

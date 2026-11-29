@@ -31,6 +31,7 @@ const nextConfig: NextConfig = {
         "/orders/:path*",
         "/enquiries/:path*",
         "/sign-in",
+        "/register",
         "/api/:path*",
       ].map((source) => ({ source, headers: privateCacheHeaders })),
     ];
