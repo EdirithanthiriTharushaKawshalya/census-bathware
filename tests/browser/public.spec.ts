@@ -72,7 +72,7 @@ test("registration explains approval and fails safely without a connection", asy
   page,
 }) => {
   await page.goto("/sign-in");
-  await page.getByRole("link", { name: "Create a trade account" }).click();
+  await page.getByRole("button", { name: "Create a trade account" }).click();
   await expect(
     page.getByRole("heading", { name: "Create your trade account" }),
   ).toBeVisible();
@@ -88,7 +88,7 @@ test("registration explains approval and fails safely without a connection", asy
   await expect(
     page.getByRole("alert").filter({ hasText: "Registration is unavailable" }),
   ).toContainText("Registration is unavailable");
-  await expect(page).toHaveURL(/\/register$/);
+  await expect(page).toHaveURL(/\/sign-in$/);
 });
 test("sign-in explains missing connection and cannot pretend to authenticate", async ({
   page,

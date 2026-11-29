@@ -6,7 +6,7 @@ A Next.js 16.4.6 App Router trade portal using TypeScript, Tailwind CSS, npm, an
 
 For an existing database with the four earlier migrations applied, run `supabase/migrations/202611290001_registration_and_credit.sql` and then `supabase/migrations/202611290002_manual_account_approval.sql` in the trusted Supabase SQL Editor. Apply the migration before deploying the updated web/mobile clients. Existing accounts and financial records are preserved. Enable email signup and turn off Confirm email in Supabase Authentication, then rebuild/redeploy the website and rebuild/sync the mobile app. See [rollout and acceptance checks](docs/registration-credit-rollout.md).
 
-Customers register at `/register` or **Create a trade account** in the mobile app. An active administrator reviews applications under **Account approvals**. Accounts, management and administrators manage **Customer credit**. Credit is trade credit settled offline by cash, bank transfer or cheque; no card processing is involved. Reports separate cash/credit invoice values, received funds and current outstanding debt.
+Customers register under **Create a trade account** on the sign-in page or **Create a trade account** in the mobile app. An active administrator reviews applications under **Account approvals**. Accounts, management and administrators manage **Customer credit**. Credit is trade credit settled offline by cash, bank transfer or cheque; no card processing is involved. Reports separate cash/credit invoice values, received funds and current outstanding debt.
 
 ## Earlier security and image upgrade
 

@@ -1580,3 +1580,46 @@ table {
     margin-bottom: 16px;
   }
 }
+
+.auth-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-block: 1rem;
+  background: #e7edf5;
+  border-radius: 8px;
+}
+.auth-switch button {
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #253e60;
+}
+.auth-switch button[aria-pressed="true"] {
+  background: white;
+  color: #174f9f;
+  font-weight: 700;
+}
+.auth-panels {
+  touch-action: pan-y pinch-zoom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-panel {
+    animation: auth-slide-in 180ms ease-out;
+  }
+  .auth-panel-signin {
+    --auth-slide-from: -8px;
+  }
+  .auth-panel-register {
+    --auth-slide-from: 8px;
+  }
+  @keyframes auth-slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--auth-slide-from));
+    }
+  }
+}

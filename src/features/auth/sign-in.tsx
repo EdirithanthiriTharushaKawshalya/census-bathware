@@ -1,3 +1,5 @@
+import { AuthSwitcher } from "./auth-switcher";
+import { RegisterForm } from "./register-form";
 import Link from "next/link";
 import { Brand } from "@/components/ui/brand";
 import { ActionForm } from "@/components/ui/action-form";
@@ -6,9 +8,9 @@ import { supabaseConfig } from "@/lib/env/public";
 export default async function SignIn({
   searchParams,
 }: {
-  searchParams: Promise<{ notice?: string }>;
+  searchParams: Promise<{ notice?: string; mode?: string }>;
 }) {
-  const { notice } = await searchParams;
+  const { notice, mode } = await searchParams;
   return (
     <div className="signin-layout">
       <aside className="signin-aside">
@@ -33,55 +35,59 @@ export default async function SignIn({
           <Link href="/" className="text-link">
             Back to Census
           </Link>
-          <span className="eyebrow">Welcome back</span>
-          <h2>Make yourself at home.</h2>
-          <p>Sign in with your approved Census account.</p>
-          {!supabaseConfig() && (
-            <div className="notice">
-              <strong>Connection pending</strong>
-              <p>
-                The portal needs its Supabase connection before you can sign in.
-              </p>
-              <Link href="/setup">View setup steps</Link>
-            </div>
-          )}
-          {notice === "approval" && (
-            <p role="status" className="notice">
-              A Census administrator will contact you about your registration.
-              You can sign in once your account is approved.
-            </p>
-          )}
-          <ActionForm action={signIn} submit="Sign in">
-            <label>
-              Email address
-              <input
-                name="email"
-                type="email"
-                autoComplete="username"
-                placeholder="you@company.com"
-                required
-              />
-            </label>
-            <label>
-              Password
-              <input
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                maxLength={128}
-              />
-            </label>
-          </ActionForm>
-          <p className="muted">
-            <Link href="/register" className="text-link">
-              Create a trade account
-            </Link>
-            . For password resets, contact your Census office administrator.
-          </p>
-          <p className="fine-print">
-            PIN access is awaiting business approval.
-          </p>
+          <AuthSwitcher
+            key={mode === "register" ? "register" : "sign-in"}
+            initialRegistration={mode === "register"}
+            registration={<RegisterForm />}
+            signIn={
+              <>
+                <span className="eyebrow">Welcome back</span>
+                <h2>Make yourself at home.</h2>
+                <p>Sign in with your approved Census account.</p>
+                {!supabaseConfig() && (
+                  <div className="notice">
+                    <strong>Connection pending</strong>
+                    <p>
+                      The portal needs its Supabase connection before you can
+                      sign in.
+                    </p>
+                    <Link href="/setup">View setup steps</Link>
+                  </div>
+                )}
+                {notice === "approval" && (
+                  <p role="status" className="notice">
+                    A Census administrator will contact you about your
+                    registration. You can sign in once your account is approved.
+                  </p>
+                )}
+                <ActionForm action={signIn} submit="Sign in">
+                  <label>
+                    Email address
+                    <input
+                      name="email"
+                      type="email"
+                      autoComplete="username"
+                      placeholder="you@company.com"
+                      required
+                    />
+                  </label>
+                  <label>
+                    Password
+                    <input
+                      name="password"
+                      type="password"
+                      autoComplete="current-password"
+                      required
+                      maxLength={128}
+                    />
+                  </label>
+                </ActionForm>
+                <p className="muted">
+                  For password resets, contact the Census office.
+                </p>
+              </>
+            }
+          />
         </div>
       </main>
     </div>

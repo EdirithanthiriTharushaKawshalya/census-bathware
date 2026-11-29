@@ -12,7 +12,7 @@ This upgrade changes both the Next.js website and the bundled Capacitor app to a
 
 ## Customer and administrator flow
 
-The customer opens `/register` or **Create a trade account** in the phone app, enters business details and chooses a password. Auth handles signup rate limits. A database trigger creates only a customer profile with `active=false`, an unapproved shop, and a pending application. User-supplied `role` or `active` fields cannot grant access. The customer stays on the registration screen and sees a completion message explaining that an administrator will contact them.
+The customer chooses **Create a trade account** on the sign-in page or **Create a trade account** in the phone app, enters business details and chooses a password. Auth handles signup rate limits. A database trigger creates only a customer profile with `active=false`, an unapproved shop, and a pending application. User-supplied `role` or `active` fields cannot grant access. The customer stays on the registration screen and sees a completion message explaining that an administrator will contact them.
 
 An active admin opens **Account approvals**, contacts the customer using their submitted details, selects approve or reject, and records a reason. The decision atomically updates profile activity, shop approval and application status, and records an audit entry. Customers sign in again after approval. Rejected requests remain inactive. The app does not send approval notification emails; the customer-facing instructions explain when to try signing in again. Staff access and rep assignments remain trusted administrative operations.
 

@@ -38,7 +38,7 @@ export default async function Home() {
               <Link href="/sign-in" className="button">
                 Enter the trade portal
               </Link>
-              <Link href="/register" className="text-link">
+              <Link href="/sign-in?mode=register" className="text-link">
                 Create a trade account
               </Link>
             </div>

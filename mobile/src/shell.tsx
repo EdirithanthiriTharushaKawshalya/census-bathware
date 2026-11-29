@@ -179,20 +179,34 @@ export function App() {
           </section>
         ) : !profile ? (
           <section className="login">
+            <div
+              className="auth-switch"
+              role="group"
+              aria-label="Trade account"
+            >
+              <button
+                type="button"
+                aria-pressed={!registering}
+                onClick={() => setRegistering(false)}
+              >
+                Existing account
+              </button>
+              <button
+                type="button"
+                aria-pressed={registering}
+                onClick={() => setRegistering(true)}
+              >
+                Create a trade account
+              </button>
+            </div>
             {registering ? (
-              <>
+              <div className="auth-panel auth-panel-register">
                 <Suspense fallback={<p role="status">Loading registration…</p>}>
                   <Register />
                 </Suspense>
-                <button
-                  className="secondary"
-                  onClick={() => setRegistering(false)}
-                >
-                  Back to sign in
-                </button>
-              </>
+              </div>
             ) : (
-              <>
+              <div className="auth-panel auth-panel-signin">
                 <div className="login-welcome">
                   <p className="eyebrow">YOUR CENSUS WORKSPACE</p>
                   <h1>Welcome back.</h1>
@@ -271,20 +285,12 @@ export function App() {
                       </button>
                     </div>
                   </ActionForm>
-                  <p className="login-help">
-                    <button
-                      className="secondary"
-                      onClick={() => setRegistering(true)}
-                    >
-                      Create a trade account
-                    </button>
-                  </p>
                 </div>
                 <p className="login-security">
                   <Icon name="shield" size={16} />
                   Secure access. Your business, protected.
                 </p>
-              </>
+              </div>
             )}
           </section>
         ) : (
