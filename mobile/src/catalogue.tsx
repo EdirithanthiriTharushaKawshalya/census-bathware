@@ -1,3 +1,4 @@
+import { QuantityControl } from "@/components/ui/quantity-control";
 import { useState } from "react";
 import { z } from "zod";
 import type { Customer, Product, Profile, Variant } from "@/types/domain";
@@ -238,16 +239,26 @@ export function Cart({
     <section>
       <h1>Review your order</h1>
       {confirmation && (
-        <p role="status" className="notice">
-          {confirmation}
-        </p>
+        <div role="status" className="notice success">
+          <p>{confirmation}</p>
+          <a className="back-link" href="#orders">
+            View orders
+          </a>
+        </div>
       )}
       {!lines.length ? (
         <Empty>
-          Your order is empty. <a href="#catalogue">Browse the catalogue</a>.
+          {confirmation ? "Ready for another order?" : "Your order is empty."}{" "}
+          <a className="back-link" href="#catalogue">
+            Browse the catalogue
+          </a>
         </Empty>
       ) : (
         <>
+          <a className="back-link" href="#catalogue">
+            Back to catalogue
+          </a>
+          <h2 className="cart-heading">Items in your order</h2>
           {lines.map((line) => (
             <article className="card" key={line.variant.id}>
               <h2>
@@ -256,51 +267,37 @@ export function Cart({
               <p>
                 {line.variant.sku} · {money(line.variant.price_minor)} each
               </p>
-              <Field label="Quantity">
-                <input
-                  type="number"
-                  value={line.quantity}
+              <div className="cart-line-controls">
+                <QuantityControl
+                  item={line.variant.sku}
                   min={1}
                   max={9999}
-                  step={1}
-                  onChange={(e) => {
-                    const quantity = Number(e.target.value);
-                    if (
-                      Number.isInteger(quantity) &&
-                      quantity >= 1 &&
-                      quantity <= 9999
+                  value={line.quantity}
+                  onChange={(quantity) =>
+                    setLines(
+                      lines.map((x) => (x === line ? { ...x, quantity } : x)),
                     )
-                      setLines(
-                        lines.map((x) => (x === line ? { ...x, quantity } : x)),
-                      );
-                  }}
+                  }
                 />
-              </Field>
-              <button
-                className="secondary"
-                onClick={() => setLines(lines.filter((x) => x !== line))}
-              >
-                Remove
-              </button>
+                <button
+                  type="button"
+                  className="secondary"
+                  aria-label={`Remove ${line.variant.sku}`}
+                  onClick={() => setLines(lines.filter((x) => x !== line))}
+                >
+                  Remove
+                </button>
+              </div>
+              <p className="cart-total">
+                <span>Item total</span>
+                <strong>
+                  {money(
+                    BigInt(line.variant.price_minor) * BigInt(line.quantity),
+                  )}
+                </strong>
+              </p>
             </article>
           ))}
-          <p>
-            <strong>
-              Estimated total{" "}
-              {money(
-                lines.reduce(
-                  (sum, line) =>
-                    sum +
-                    BigInt(line.variant.price_minor) * BigInt(line.quantity),
-                  0n,
-                ),
-              )}
-            </strong>
-          </p>
-          <p className="muted">
-            The database confirms current prices and product availability when
-            you submit.
-          </p>
           <Data
             load={async () => ({
               customers: check(
@@ -346,11 +343,12 @@ export function Cart({
                     p_notes: value(form, "notes", 2000),
                   });
                   setConfirmation(
-                    `Order submitted successfully. Reference: ${result}. View Orders for its order number.`,
+                    `Order submitted successfully. Reference: ${result}.`,
                   );
                   setLines([]);
                 }}
               >
+                <h2 className="cart-heading">Order details</h2>
                 <input
                   type="hidden"
                   name="line_signature"
@@ -397,6 +395,25 @@ export function Cart({
                 <Field label="Order notes">
                   <textarea name="notes" maxLength={2000} />
                 </Field>
+                <div className="order-summary">
+                  <p className="cart-total" role="status">
+                    <span>Estimated total</span>
+                    <strong>
+                      {money(
+                        lines.reduce(
+                          (sum, line) =>
+                            sum +
+                            BigInt(line.variant.price_minor) *
+                              BigInt(line.quantity),
+                          0n,
+                        ),
+                      )}
+                    </strong>
+                  </p>
+                  <p>
+                    Census confirms prices and availability when you submit.
+                  </p>
+                </div>
               </ActionForm>
             )}
           </Data>

@@ -101,7 +101,7 @@ export function ActionForm({
       </fieldset>
       {message && (
         <p
-          className={error ? "notice error" : "notice"}
+          className={error ? "notice error" : "notice success"}
           role={error ? "alert" : "status"}
         >
           {message}

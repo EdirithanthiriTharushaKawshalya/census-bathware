@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "./brand";
+import { WorkspaceNav } from "./workspace-nav";
 import { can, type Capability } from "@/features/auth/permissions";
 import { signOut } from "@/features/auth/actions";
 import type { Profile } from "@/types/domain";
@@ -32,15 +32,11 @@ export function WorkspaceShell({
       <aside className="sidebar">
         <Brand />
         <span className="eyebrow">Partner workspace</span>
-        <nav aria-label="Workspace">
-          {links
-            .filter((link) => !link.cap || can(profile.role, link.cap))
-            .map((link) => (
-              <Link href={link.href} key={link.href}>
-                {link.label}
-              </Link>
-            ))}
-        </nav>
+        <WorkspaceNav
+          links={links.filter(
+            (link) => !link.cap || can(profile.role, link.cap),
+          )}
+        />
         <div className="sidebar-user">
           <span className="avatar">{profile.full_name.slice(0, 1)}</span>
           <div>

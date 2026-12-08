@@ -138,7 +138,7 @@ export function App() {
   return (
     <div className={profile ? "app-shell signed-in" : "app-shell signed-out"}>
       <header className="app-header">
-        <img src={logo} alt="Census Bathware" />
+        <img src={logo} alt="" />
         <div>
           <strong>
             Census<span> BATHWARE</span>
@@ -164,7 +164,7 @@ export function App() {
         )}
       </header>
       {!online && (
-        <p className="notice error" role="status">
+        <p className="notice warning" role="status">
           You are offline. Connect to load records and save changes.
         </p>
       )}
@@ -296,7 +296,7 @@ export function App() {
         ) : (
           <>
             {notice && (
-              <div role="status" className="notice notice-with-action">
+              <div role="status" className="notice success notice-with-action">
                 <span>{notice}</span>
                 <button className="secondary" onClick={() => setNotice("")}>
                   Dismiss

@@ -22,22 +22,20 @@ export async function NewOrder({
   ]);
   return (
     <>
-      <PageTitle
-        eyebrow="A new order"
-        title="Bring your next project together."
-      >
-        Choose a customer, select variants, and review before submitting.
+      <Link href="/orders" className="button secondary small order-back">
+        Back to orders
+      </Link>
+      <PageTitle eyebrow="Trade portal" title="New order">
+        Choose a customer and products, then review and submit your order.
       </PageTitle>
       {accounts.length && products.length ? (
-        <div className="panel">
-          <OrderBuilder
-            products={products}
-            customers={accounts}
-            reps={reps}
-            initialVariant={initialVariant}
-            keyValue={crypto.randomUUID()}
-          />
-        </div>
+        <OrderBuilder
+          products={products}
+          customers={accounts}
+          reps={reps}
+          initialVariant={initialVariant}
+          keyValue={crypto.randomUUID()}
+        />
       ) : (
         <Empty>
           An approved customer and active catalogue products are required to
@@ -58,7 +56,7 @@ export async function OrderHistory() {
             ? "Your assigned customers"
             : "Orders & confirmations"
         }
-        title="Every order, in view."
+        title="Orders"
       >
         Up to 500 recent orders permitted for your account. Ordered and
         fulfilled values are shown separately.

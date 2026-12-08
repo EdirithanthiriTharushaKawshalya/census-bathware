@@ -87,12 +87,9 @@ export function Navigation({
             <p className="eyebrow">YOUR WORKSPACE</p>
             <h2 id="sections-title">All sections</h2>
           </div>
-          <button
-            className="icon-button"
-            aria-label="Close menu"
-            onClick={() => menu.current?.close()}
-          >
+          <button className="secondary" onClick={() => menu.current?.close()}>
             <Icon name="close" />
+            Close menu
           </button>
         </div>
         <div className="menu-profile">
@@ -163,23 +160,17 @@ export function Home({
             Hello, {profile.full_name.split(" ")[0]}
             <span>.</span>
           </h1>
-          <p>Let’s make today a good day.</p>
         </div>
         <span className="profile-avatar">{profile.full_name.charAt(0)}</span>
       </div>
       {action && (
         <a className="home-feature" href={`#${action.id}`}>
-          <span className="feature-kicker">
-            {profile.role === "customer"
-              ? "MADE FOR YOUR SHOP"
-              : "YOUR DAY, ORGANIZED"}
-          </span>
           <h2>
             {profile.role === "delivery"
-              ? "Your next delivery starts here."
+              ? "Manage deliveries"
               : profile.role === "accounts"
-                ? "A clear view of every payment."
-                : "Great spaces begin with the right details."}
+                ? "Manage invoices and payments"
+                : "Find products for your next order"}
           </h2>
           <span className="feature-cta">
             {action.title === "Catalogue"
@@ -196,7 +187,6 @@ export function Home({
       )}
       <div className="section-label">
         <h2>Quick access</h2>
-        <span>Made for your day</span>
       </div>
       <div className="quick-grid">
         {allowed

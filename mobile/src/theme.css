@@ -1,4 +1,22 @@
 :root {
+  --highlight: #ade1fb;
+  --primary: #266ca9;
+  --heading: #0f2573;
+  --navy: #041d56;
+  --ink: #01092d;
+  --muted: #415773;
+  --paper: #f6f8fb;
+  --surface: #fff;
+  --soft: #eef5fb;
+  --line: #d6e0ec;
+  --control-border: #7588a2;
+  --focus: var(--heading);
+  --blue: var(--primary);
+  --radius: 14px;
+  --success-ink: #17623b;
+  --success-surface: #eaf7ee;
+  --warning-ink: #714510;
+  --warning-surface: #fff3d9;
   color-scheme: light;
   -webkit-tap-highlight-color: transparent;
 }

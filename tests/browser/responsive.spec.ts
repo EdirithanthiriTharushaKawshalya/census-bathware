@@ -5,6 +5,19 @@ test("website entry and sign-in fit phone, tablet and desktop widths", async ({
 }) => {
   for (const path of ["/", "/sign-in", "/register", "/setup"]) {
     await page.goto(path);
+    if (path === "/register") {
+      await expect(
+        page.getByRole("heading", { name: "Create your trade account" }),
+      ).toBeVisible();
+      await page.waitForURL(/\/sign-in\?mode=register$/);
+    }
+    if (path === "/") {
+      await page.keyboard.press("Tab");
+      const skipLink = page.getByRole("link", { name: "Skip to content" });
+      await expect(skipLink).toBeFocused();
+      await expect(skipLink).toHaveCSS("outline-style", "solid");
+      await expect(skipLink).toHaveCSS("outline-width", "3px");
+    }
     for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(

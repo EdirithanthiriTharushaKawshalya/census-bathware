@@ -225,6 +225,28 @@ test("buyer submits an order; failed retries keep the same key; sign-out clears 
     .getByRole("navigation")
     .getByRole("link", { name: /New order/ })
     .click();
+  await page.setViewportSize({ width: 320, height: 740 });
+  const quantity = page.getByRole("spinbutton", {
+    name: "Quantity for DEMO-001",
+  });
+  const increase = page.getByRole("button", {
+    name: "Increase quantity for DEMO-001",
+  });
+  const decrease = page.getByRole("button", {
+    name: "Decrease quantity for DEMO-001",
+  });
+  await expect(decrease).toBeDisabled();
+  await expect
+    .poll(async () => (await increase.boundingBox())?.width ?? 0)
+    .toBeGreaterThanOrEqual(44);
+  const total = page.locator(".order-summary").getByRole("status");
+  const initialTotal = (await total.textContent())?.trim() ?? "";
+  await increase.click();
+  await expect(quantity).toHaveValue("2");
+  await expect(total).not.toHaveText(initialTotal);
+  await decrease.click();
+  await expect(quantity).toHaveValue("1");
+  await expect(total).toHaveText(initialTotal);
   await page.getByRole("button", { name: "Submit order" }).click();
   await expect(page.getByRole("alert")).toContainText("Temporary connection");
   await page.getByRole("button", { name: "Submit order" }).click();
@@ -392,6 +414,10 @@ test("sign-in scales to small phones and password visibility is accessible", asy
 }) => {
   await page.goto("/");
   await expect(page.locator(".login-welcome svg")).toHaveCount(0);
+  await expect(page.locator(".app-header")).toHaveCSS(
+    "background-color",
+    "rgb(4, 29, 86)",
+  );
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     await expect(
